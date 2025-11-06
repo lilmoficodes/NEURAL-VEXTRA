@@ -1,18 +1,20 @@
 #include "GLFWWindow.h"
+#include "../Utils/ErrorToast.h"
+ErrorToast toast;
 void GLFWWindow::CreateWindow(unsigned int width, unsigned int height, const char *windowName) {
 	if (!glfwInit()) {
-		std::cerr << "Failed to initialized glfw" << std::endl;
+		toast.ShowGLFWToast(400, 90, "Failed to initialized glfw");
 		return;
 	}
 	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
 	glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 	window = glfwCreateWindow(width, height, windowName, nullptr, nullptr);
 	if (!window) {
-		std::cerr << "Failed to create glfw window" << std::endl;
+		toast.ShowGLFWToast(400, 90, "Failed to create glfw window");
 		glfwTerminate();
 		return;
 	}
-	std::cout << "\033[32mWindow Created Successfully\033[0m" << std::endl;
+	std::cout<<"Successfully to created glfw window" << std::endl;
 };
  void GLFWWindow::PollEvents(){
 	 glfwPollEvents();
@@ -76,6 +78,7 @@ void GLFWWindow::CreateVulkanInstance(VkStructureType structureType, std::string
 	createInfo.enabledExtensionCount = glfwExtensionCount;
 	createInfo.ppEnabledExtensionNames = glfwExtensions;
 	if (vkCreateInstance(&createInfo, nullptr, &instance) != VK_SUCCESS) {
+		toast.ShowGLFWToast(400, 90, "Failed to create Vulkan Instance!");
 		throw std::runtime_error("Failed to create Vulkan Instance!");
 	}
 	else {

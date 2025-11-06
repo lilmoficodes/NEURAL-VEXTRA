@@ -13,7 +13,7 @@ void Engine::Init() {
 	VDevice->CreateLogicalDevice(Wwindow->GetSurface());
 	VDevice->FindQueueFamilies(Wwindow->GetSurface());
 	VDevice->CreateSwapchain(Wwindow->GetSurface(), Wwindow->GetHandle());
-	
+	VDevice->CreateImageView();
 };
 void Engine::Run() {
 	while (!Wwindow->ShouldClose()) {
@@ -24,13 +24,14 @@ void Engine::Shutdown() {
 	if (Wwindow) {
 	Wwindow->DestroyWindow();
 	}
-	delete Wwindow;
-	delete VDevice;
+	
+
 	Wwindow = nullptr;
 	VDevice = nullptr;
 	std::cout << "Engine shutdown completed and garbage collected" << std::endl;
 };
-Engine::~Engine() {
-	std::cout << "Engine Destroyed" << std::endl;	
-	
+Engine::~Engine() {	
+	delete Wwindow;
+	delete VDevice;
+	std::cout << "Engine Destroyed" << std::endl;		
 };

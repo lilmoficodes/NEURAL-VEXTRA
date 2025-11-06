@@ -1,6 +1,7 @@
+C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\Utils\ErrorToast.cpp;C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\NEURAL VEXTRA\x64\Debug\ErrorToast.obj
 C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\src\NeuralComputePipeLine.cpp;C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\NEURAL VEXTRA\x64\Debug\NeuralComputePipeLine.obj
 C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\src\main.cpp;C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\NEURAL VEXTRA\x64\Debug\main.obj
 C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\src\GLFWWindow.cpp;C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\NEURAL VEXTRA\x64\Debug\GLFWWindow.obj
-C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\src\Renderer.cpp;C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\NEURAL VEXTRA\x64\Debug\Renderer.obj
+C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\src\RendererPipeline.cpp;C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\NEURAL VEXTRA\x64\Debug\RendererPipeline.obj
 C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\src\Engine.cpp;C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\NEURAL VEXTRA\x64\Debug\Engine.obj
 C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\src\VulkanDevice.cpp;C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\NEURAL VEXTRA\x64\Debug\VulkanDevice.obj

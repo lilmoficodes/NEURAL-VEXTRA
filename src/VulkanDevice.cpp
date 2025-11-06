@@ -74,7 +74,7 @@ void VulkanDevice::CreateLogicalDevice(VkSurfaceKHR surface)
      queueCreateInfos.push_back(queueCreateInfo);
     }
 	VkDeviceCreateInfo createInfo{};
-    createInfo.enabledExtensionCount = deviceExtensions.size(); // main for creating swapchain
+    createInfo.enabledExtensionCount = static_cast<uint32_t>(deviceExtensions.size()); // main for creating swapchain
     createInfo.ppEnabledExtensionNames = deviceExtensions.data();// main for creating swapchain
 	createInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
 	createInfo.queueCreateInfoCount = static_cast<uint32_t>(queueCreateInfos.size());
@@ -190,10 +190,11 @@ VkSwapchainKHR VulkanDevice::CreateSwapchain(VkSurfaceKHR surface, GLFWwindow* w
     createInfo.surface = surface;
     createInfo.minImageCount = imageCount;
     createInfo.imageFormat = surfaceFormat.format;
+    this->swapchainImageFormat = surfaceFormat.format; // store format data in swapchain image format
     createInfo.imageColorSpace = surfaceFormat.colorSpace;
     createInfo.imageExtent = extent;
     createInfo.imageArrayLayers = 1;
-    createInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+    createInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
 
     QueueFamilyIndices indices = FindQueueFamilies(surface);
     uint32_t queueFamilyIndices[] = { indices.graphicsFamilies.value(), indices.presentationFamilies.value() };
@@ -220,4 +221,32 @@ VkSwapchainKHR VulkanDevice::CreateSwapchain(VkSurfaceKHR surface, GLFWwindow* w
     std::cout << "\033[32mSwapchain created successfully!\033[0m\n";
     return this->swapchain;
 }
-
+void VulkanDevice::CreateImageView() {
+    uint32_t imageCount = 0;
+    vkGetSwapchainImagesKHR(this->logicalDevice, this->swapchain, &imageCount, nullptr);
+    this->swapchainImages.resize(imageCount);
+    vkGetSwapchainImagesKHR(this->logicalDevice, this->swapchain, &imageCount, swapchainImages.data());
+    this->swapchainImageViews.resize(imageCount);
+    for (size_t i = 0; i < this->swapchainImages.size(); i++) {
+        VkImageViewCreateInfo viewInfo{};
+        viewInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
+        viewInfo.image = this->swapchainImages[i];
+        viewInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
+        viewInfo.format = this->swapchainImageFormat;
+        viewInfo.components.r = VK_COMPONENT_SWIZZLE_IDENTITY;
+        viewInfo.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
+        viewInfo.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
+        viewInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
+        viewInfo.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        viewInfo.subresourceRange.baseMipLevel = 0;
+        viewInfo.subresourceRange.baseArrayLayer = 0;
+        viewInfo.subresourceRange.layerCount = 1;
+        viewInfo.subresourceRange.levelCount = 1;
+        if (vkCreateImageView(this->logicalDevice, &viewInfo,nullptr, &this->swapchainImageViews[i]) != VK_SUCCESS) {
+            throw std::runtime_error("Failed to create image views!");
+        }
+        else {
+            std::cout << "\033[32mSwapchain image views created successfully!\033[0m" << std::endl;
+        }
+    }
+}
