@@ -39,6 +39,9 @@
     <ClInclude Include="Utils\ErrorToast.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Utils\FileUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Engine.cpp">
@@ -62,5 +65,14 @@
     <ClCompile Include="Utils\ErrorToast.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Utils\FileUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\shaders\vert.glsl" />
+    <None Include="src\shaders\frag.glsl" />
+    <None Include="src\shaders\frag.spv" />
+    <None Include="src\shaders\vert.spv" />
   </ItemGroup>
 </Project>

@@ -176,7 +176,7 @@ VkSwapchainKHR VulkanDevice::CreateSwapchain(VkSurfaceKHR surface, GLFWwindow* w
     VkPresentModeKHR presentMode = ChooseSwapPresentMode(swapDetails.presentModes);
 
     // Determine the swap extent (resolution)
-    VkExtent2D extent = swapDetails.capabilities.currentExtent;
+     this->extent = swapDetails.capabilities.currentExtent;
 
     // Decide number of images in the swapchain
     uint32_t imageCount = swapDetails.capabilities.minImageCount + 1;
@@ -250,3 +250,4 @@ void VulkanDevice::CreateImageView() {
         }
     }
 }
+

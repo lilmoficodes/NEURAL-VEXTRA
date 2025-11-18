@@ -147,6 +147,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Utils\FileUtils.h" />
     <ClInclude Include="src\NeuralComputePipeLine.h" />
     <ClInclude Include="src\main.h" />
     <ClInclude Include="src\GLFWWindow.h" />
@@ -157,6 +158,7 @@
     <ClInclude Include="Utils\ErrorToast.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Utils\FileUtils.cpp" />
     <ClCompile Include="Utils\ErrorToast.cpp" />
     <ClCompile Include="src\NeuralComputePipeLine.cpp" />
     <ClCompile Include="src\main.cpp" />
@@ -164,6 +166,12 @@
     <ClCompile Include="src\RendererPipeline.cpp" />
     <ClCompile Include="src\Engine.cpp" />
     <ClCompile Include="src\VulkanDevice.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\shaders\frag.glsl" />
+    <None Include="src\shaders\frag.spv" />
+    <None Include="src\shaders\vert.glsl" />
+    <None Include="src\shaders\vert.spv" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

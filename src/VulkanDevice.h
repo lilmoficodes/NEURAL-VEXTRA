@@ -12,6 +12,7 @@ private:
 	std::vector<VkImage> swapchainImages;
 	VkFormat swapchainImageFormat{};
 	std::vector<VkImageView> swapchainImageViews{};
+	VkExtent2D extent;
 public:
 	void PickPhysicalDevice(VkInstance instance, VkSurfaceKHR surface);
 	void CreateLogicalDevice(VkSurfaceKHR surface);
@@ -36,13 +37,18 @@ public:
 	VkPresentModeKHR  ChooseSwapPresentMode(const std::vector<VkPresentModeKHR>& availablePresentModes) const;
     VkSwapchainKHR CreateSwapchain(VkSurfaceKHR surface, GLFWwindow *window) ;	
 	void CreateImageView();
-	VkDevice GetLogicalDevice() const { return logicalDevice; };
-	VkPhysicalDevice GetPhysicalDevice() const { return physicalDevice; };
-	VkQueue GetGraphicsQueue() const { return graphicsQueue; };
-	VkQueue GetPresentQueue() const { return presentQueue; };
-	VkFormat GetSwapchainImageFormat() const { return swapchainImageFormat; };
-	const std::vector<VkImageView>& GetSwapchainImageViews() const { return swapchainImageViews; }
-	VkSwapchainKHR GetSwapchain() const { return swapchain; };
+	VkDevice GetLogicalDevice() const { return this->logicalDevice; };
+	VkPhysicalDevice GetPhysicalDevice() const { return this->physicalDevice; };
+	VkQueue GetGraphicsQueue() const { return this->graphicsQueue; };
+	VkQueue GetPresentQueue() const { return this->presentQueue; };
+	VkFormat GetSwapchainImageFormat() const { return this->swapchainImageFormat; };
+	const std::vector<VkImageView>& GetSwapchainImageViews() const { return this->swapchainImageViews; }
+	VkSwapchainKHR GetSwapchain() const { return this->swapchain; };
+	const std::vector<VkImage>& GetSwapchainImages() const {
+		return this->swapchainImages;
+	}
+
+	VkExtent2D GetSwapchainExtent() const { return this->extent; }
 };
 
 

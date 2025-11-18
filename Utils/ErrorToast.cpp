@@ -4,11 +4,11 @@
 #else
 #include <GLFW/glfw3.h>
 #endif
-void ErrorToast::ShowGLFWToast(unsigned const int width, unsigned const int height, const std::string& message, int durationMs)
+void ErrorToast::ShowGLFWToast(const std::string& message,unsigned const int width, unsigned const int height, int durationMs)
 {
     std::thread([width, height, message, durationMs]() {
 #ifdef _WIN32
-        MessageBoxA(nullptr, message.c_str(), "Error", MB_OK | MB_ICONERROR);
+        MessageBoxA(nullptr, message.c_str(), "Error Neural Vextra", MB_OK | MB_ICONERROR);
 #else
         if (!glfwInit()) {
             std::cerr << "[ErrorToast] Failed to initialize GLFW.\n";

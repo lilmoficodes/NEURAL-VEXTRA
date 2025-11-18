@@ -1,8 +1,6 @@
 #include "Engine.h"
 Engine::Engine() {
-	std::cout << "Engine Initialized" << std::endl;	
-	Wwindow = new GLFWWindow();
-
+	std::cout << "Engine Initialized" << std::endl;
 };
 void Engine::Init() {
 	Wwindow->CreateWindow(800,600, "Neural Vextra");	
@@ -13,7 +11,9 @@ void Engine::Init() {
 	VDevice->CreateLogicalDevice(Wwindow->GetSurface());
 	VDevice->FindQueueFamilies(Wwindow->GetSurface());
 	VDevice->CreateSwapchain(Wwindow->GetSurface(), Wwindow->GetHandle());
-	VDevice->CreateImageView();
+	VDevice->CreateImageView();  
+	renderPipeline->CreateRenderPass();
+    renderPipeline->CreateGraphicsPipeline();
 };
 void Engine::Run() {
 	while (!Wwindow->ShouldClose()) {
@@ -21,17 +21,28 @@ void Engine::Run() {
 	}
 };
 void Engine::Shutdown() {
-	if (Wwindow) {
-	Wwindow->DestroyWindow();
-	}
-	
+    // 1. Destroy rendering pipeline first (uses logical device)
+    if (renderPipeline) {
+        delete renderPipeline;
+        renderPipeline = nullptr;
+    }
 
-	Wwindow = nullptr;
-	VDevice = nullptr;
-	std::cout << "Engine shutdown completed and garbage collected" << std::endl;
-};
-Engine::~Engine() {	
-	delete Wwindow;
-	delete VDevice;
+    // 2. Destroy Vulkan device (swapchain, queues, logical device)
+    if (VDevice) {
+        delete VDevice;
+        VDevice = nullptr;
+    }
+
+    // 3. Destroy window (surface, Vulkan instance)
+    if (Wwindow) {
+        Wwindow->DestroyWindow();
+        delete Wwindow;
+        Wwindow = nullptr;
+    }
+
+    std::cout << "Engine shutdown completed safely" << std::endl;
+}
+
+Engine::~Engine() {		
 	std::cout << "Engine Destroyed" << std::endl;		
 };

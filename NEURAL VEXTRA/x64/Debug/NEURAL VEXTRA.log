@@ -1,7 +1,2 @@
-﻿  ErrorToast.cpp
-C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\minwindef.h(130,9): warning C4005: 'APIENTRY': macro redefinition
-  (compiling source file 'Utils/ErrorToast.cpp')
-      C:\GLFW\include\GLFW\glfw3.h(123,11):
-      see previous definition of 'APIENTRY'
-  
+﻿  RendererPipeline.cpp
   NEURAL VEXTRA.vcxproj -> C:\Users\lilmo\Documents\Visual Studio Projects\NEURAL VEXTRA\x64\Debug\NEURAL VEXTRA.exe

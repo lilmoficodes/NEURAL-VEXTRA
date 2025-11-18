@@ -1,0 +1,20 @@
+#include "FileUtils.h"
+#include "ErrorToast.h"
+std::vector<char> FileUtils::readFile(const std::string& filename)
+{
+    ErrorToast toast;
+    std::cout << "CWD = " << std::filesystem::current_path() << std::endl;
+    std::filesystem::path p = std::filesystem::absolute(filename);
+    std::cout << "Trying to load: " << p << std::endl;
+    std::ifstream file(filename, std::ios::ate | std::ios::binary);
+    if (!file.is_open()) {
+        toast.ShowGLFWToast("Failed to open file: " + filename);
+        throw std::runtime_error("Failed to open file: " + filename);
+    }
+    size_t fileSize = (size_t)file.tellg();
+    std::vector<char> buffer(fileSize);
+    file.seekg(0);
+    file.read(buffer.data(), fileSize);
+    file.close();
+    return buffer;
+}

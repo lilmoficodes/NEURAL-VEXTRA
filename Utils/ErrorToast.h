@@ -6,6 +6,6 @@
 class ErrorToast
 {
 public:
-	 void ShowGLFWToast(unsigned const int width, unsigned const int height, const std::string &message, int durationMs=5000);
+	 void ShowGLFWToast(const std::string& message, unsigned const int width=400, unsigned const int height=90, int durationMs=5000);
 };
 
